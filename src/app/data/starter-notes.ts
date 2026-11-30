@@ -1,10 +1,20 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-11-29';
+export const GATHERED_ON = '2026-11-30';
 
-/** Starter notes gathered on 2026-11-29. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-11-30. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-fv56-w5qm-36fj", source:"npm", pkg:"feature-orchestra, @ngp-ui/context-providers, @ngp-ui/api-client and 1 more", sev:"critical", score:"", date:"2026-11-30",
+   title:"4 npm packages flagged as malware on November 30: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 4 npm packages as malware (CWE-506) on November 30: feature-orchestra, @ngp-ui/context-providers, @ngp-ui/api-client, @ngp-ui/auth-client. Flagged versions: feature-orchestra 0.21.0; @ngp-ui/context-providers 99.0.0; @ngp-ui/api-client 99.0.0; @ngp-ui/auth-client 99.0.0. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"GHSA-8999-7qfj-v5cm", source:"npm", pkg:"@kui-react/checkbox, @whuthj/dsh-frpc-darwin-arm64, wechaty-puppet-bridge", sev:"critical", score:"", date:"2026-11-29",
+   title:"3 npm packages flagged as malware on November 29: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 3 npm packages as malware (CWE-506) on November 29: @kui-react/checkbox, @whuthj/dsh-frpc-darwin-arm64, wechaty-puppet-bridge. Flagged versions: @kui-react/checkbox (every version); @whuthj/dsh-frpc-darwin-arm64 0.72.0-test.1; wechaty-puppet-bridge 0.17.12, 0.17.14, 0.17.15, 0.17.17. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. Remove the package and block them in lockfiles and CI. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
   {id:"GHSA-7mj6-995p-927j", source:"npm", pkg:"lilith-skill, skilldrop-cli", sev:"critical", score:"", date:"2026-11-28",
    title:"2 npm packages flagged as malware on November 28: treat any install as a full compromise",
    note:"GitHub's advisory database flagged 2 npm packages as malware (CWE-506) on November 28: lilith-skill, skilldrop-cli. Flagged versions: lilith-skill 0.1.3; skilldrop-cli 1.19.0. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
