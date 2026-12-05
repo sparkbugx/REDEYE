@@ -1,10 +1,45 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-03';
+export const GATHERED_ON = '2026-12-05';
 
-/** Starter notes gathered on 2026-12-03. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-05. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-q257-385v-56jw", source:"npm", pkg:"@travaxis/travaxis-motion-engine, velnoric-schema-weaver, dowload_ebok_one_piece_edition_originale_tome_46_by_eiichiro_oda_nm7bl and 14 more", sev:"critical", score:"", date:"2026-12-04",
+   title:"17 npm packages flagged as malware on December 4: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 17 npm packages as malware (CWE-506) on December 4: @travaxis/travaxis-motion-engine, velnoric-schema-weaver, dowload_ebok_one_piece_edition_originale_tome_46_by_eiichiro_oda_nm7bl, dowload_ebok_brave_by_adele_bellis_0387y, dowload_ebok_quien_domina_el_mundo_by_noam_chomsky_vbwee, dowload_ebok_la_lumiere_vous_va_si_bien_by_rebecca_campbell_ts28u, dowload_ebok_memory_man_by_david_baldacci_w55ze, dowload_ebok_1999_aftensang_by_gunnar_staalesen_7zfmh, dowload_ebok_diario_do_amor_inteligente_by_renato_cardoso_cristiane_cardoso_937jf, dowload_ebok_el_arte_de_respirar_by_danny_penman_iv1rw, dowload_ebok_the_wicked_horse_1_wicked_fall_by_sawyer_bennett_pr7v6, @fliaping/cranibox-desktop-win32-x64, kaspacore-lib, @krispedia/baileys, demo-pkg-e2e, haydraxbaileys, farplotzy. Flagged versions: @travaxis/travaxis-motion-engine (every version); velnoric-schema-weaver (every version); dowload_ebok_one_piece_edition_originale_tome_46_by_eiichiro_oda_nm7bl (every version); dowload_ebok_brave_by_adele_bellis_0387y (every version); dowload_ebok_quien_domina_el_mundo_by_noam_chomsky_vbwee (every version); dowload_ebok_la_lumiere_vous_va_si_bien_by_rebecca_campbell_ts28u (every version); dowload_ebok_memory_man_by_david_baldacci_w55ze (every version); dowload_ebok_1999_aftensang_by_gunnar_staalesen_7zfmh (every version); dowload_ebok_diario_do_amor_inteligente_by_renato_cardoso_cristiane_cardoso_937jf (every version); dowload_ebok_el_arte_de_respirar_by_danny_penman_iv1rw (every version); dowload_ebok_the_wicked_horse_1_wicked_fall_by_sawyer_bennett_pr7v6 (every version); @fliaping/cranibox-desktop-win32-x64 1.2.2-dev.383; kaspacore-lib 1.0.1, 1.1.1; @krispedia/baileys 6.7.23, 6.7.24; demo-pkg-e2e 1.0.0; haydraxbaileys 1.0.0; farplotzy 0.1.0, 1.0.1. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. Remove packages flagged for every version and block them in lockfiles and CI. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"CVE-2026-140229", source:"npm", pkg:"tar < 8.0.0", sev:"high", score:"7.1", date:"2026-12-04",
+   title:"node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+   note:"The maxDecompressionRatio guard tar added for GHSA-23hp-3jrh-7fpw is evaluated after node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand tar.t()/tar.x() an archive can deny service with 65,608 bytes, at stock settings. GitHub rates it high (CVSS 7.1).",
+   fix:"Upgrade to tar 8.0.0 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-9239-v992-p74f"},
+  {id:"CVE-2026-144409", source:"npm", pkg:"vue-i18n, petite-vue-i18n, @intlify/vue-i18n-core and 1 more", sev:"high", score:"7.3", date:"2026-12-04",
+   title:"Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+   note:"In vue-i18n v9 and later, mergeLocaleMessage(), mergeDateTimeFormat() and mergeNumberFormat() look up the entry to merge into with container[locale]. When the locale is the name of a property inherited from Object.prototype, this lookup returns a built-in object, and the methods write into it: GitHub rates it high (CVSS 7.3). 2 more advisories for vue-i18n came out the same day, including CVE-2026-144408 (high).",
+   fix:"Upgrade to vue-i18n 11.4.14, vue-i18n 12.0.0-alpha.5, petite-vue-i18n 11.4.14 and petite-vue-i18n 12.0.0-alpha.5 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-mp7h-j8pr-w35w"},
+  {id:"CVE-2026-144303", source:"npm", pkg:"websocket-driver < 0.8.3", sev:"high", score:"7.5", date:"2026-12-04",
+   title:"websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+   note:"A WebSocket server implemented using websocket-driver can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers. GitHub rates it high (CVSS 7.5). 1 more advisory for websocket-driver came out the same day, including CVE-2026-144302 (high).",
+   fix:"Upgrade to websocket-driver 0.8.3 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-mxfr-rg9v-vp3c"},
+  {id:"CVE-2026-144306", source:"npm", pkg:"engine.io < 6.6.13", sev:"high", score:"7.5", date:"2026-12-04",
+   title:"Socket.IO: Engine.IO DoS via memory exhaustion",
+   note:"A Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to unbounded chunk buffering when processing polling POST requests. GitHub rates it high (CVSS 7.5).",
+   fix:"Upgrade to engine.io 6.6.13 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-c8pq-854x-25q2"},
+  {id:"CVE-2026-137197", source:"npm", pkg:"cross-spawn", sev:"high", score:"8.1", date:"2026-12-04",
+   title:"cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+   note:"On Windows, cross-spawn runs commands that aren't executables, such as batch files (.bat and .cmd), through cmd.exe, and escapes their arguments for it. Batch files need a stricter escaping, because cmd.exe parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping (GHSA-ghv9-86vm-4v8m), but it only applies when cross-spawn detects that the command is a batch file. GitHub rates it high (CVSS 8.1).",
+   fix:"Upgrade to cross-spawn 7.1.1 and cross-spawn 6.0.8 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-w3gc-668g-rf8f"},
+  {id:"CVE-2026-9538", source:"Ubuntu", pkg:"Perl", sev:"high", score:"7.5", date:"2026-12-03",
+   title:"Perl: 5 CVEs fixed, the most serious rated high",
+   note:"It was discovered that Perl incorrectly handled certain zip files. An attacker could use this issue to cause a denial of service via CPU exhaustion, or possibly execute arbitrary code via crafted glob mapper patterns. It was discovered that Perl incorrectly handled certain zip files with 8-byte UID/GID extra fields. An attacker could use this issue to cause a crash in the zipdetails tool. USN-9471-1 covers 5 CVEs; the most serious rated one is CVE-2026-9538 (Ubuntu priority medium, CVSS 7.5). Also rated high or critical: CVE-2026-48959, CVE-2026-48961, CVE-2026-48962, CVE-2026-7017.",
+   fix:"Fixed in perl 5.26.1-6ubuntu0.7+esm6 (18.04), perl 5.30.0-9ubuntu0.5+esm6 (20.04), perl 5.34.0-3ubuntu1.11 (22.04), perl 5.40.1-7ubuntu0.5 (26.04) and 2 more listed in USN-9471-1. In general, a standard system update will make all the necessary changes.",
+   via:"Ubuntu Security Notices", link:"https://ubuntu.com/security/notices/USN-9471-1"},
   {id:"CVE-2017-16613", source:"Ubuntu", pkg:"Swauth", sev:"critical", score:"9.8", date:"2026-12-03",
    title:"Swauth: swauth could allow unintended access to network services",
    note:"It was discovered that Swauth, when used with OpenStack Swift, saved authentication tokens to a log file as part of a request URI. An attacker could possibly use this issue to bypass authentication by reusing a token from the log file. USN-9521-1 covers 1 CVE (Ubuntu priority medium, CVSS 9.8).",
