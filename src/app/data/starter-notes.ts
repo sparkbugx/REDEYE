@@ -1,10 +1,20 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-05';
+export const GATHERED_ON = '2026-12-06';
 
-/** Starter notes gathered on 2026-12-05. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-06. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-xqqc-2q97-jh9p", source:"npm", pkg:"wyverent", sev:"critical", score:"", date:"2026-12-06",
+   title:"Malicious package wyverent: treat any install as a full compromise",
+   note:"GitHub's advisory database flags wyverent 99.0.0 as malware (CWE-506). Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-xqqc-2q97-jh9p"},
+  {id:"GHSA-3hpj-fmwf-fvvg", source:"npm", pkg:"kairo-bail-f3", sev:"critical", score:"", date:"2026-12-05",
+   title:"Malicious package kairo-bail-f3: treat any install as a full compromise",
+   note:"GitHub's advisory database flags kairo-bail-f3 7.0.0-rc13 as malware (CWE-506). Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-3hpj-fmwf-fvvg"},
   {id:"GHSA-q257-385v-56jw", source:"npm", pkg:"@travaxis/travaxis-motion-engine, velnoric-schema-weaver, dowload_ebok_one_piece_edition_originale_tome_46_by_eiichiro_oda_nm7bl and 14 more", sev:"critical", score:"", date:"2026-12-04",
    title:"17 npm packages flagged as malware on December 4: treat any install as a full compromise",
    note:"GitHub's advisory database flagged 17 npm packages as malware (CWE-506) on December 4: @travaxis/travaxis-motion-engine, velnoric-schema-weaver, dowload_ebok_one_piece_edition_originale_tome_46_by_eiichiro_oda_nm7bl, dowload_ebok_brave_by_adele_bellis_0387y, dowload_ebok_quien_domina_el_mundo_by_noam_chomsky_vbwee, dowload_ebok_la_lumiere_vous_va_si_bien_by_rebecca_campbell_ts28u, dowload_ebok_memory_man_by_david_baldacci_w55ze, dowload_ebok_1999_aftensang_by_gunnar_staalesen_7zfmh, dowload_ebok_diario_do_amor_inteligente_by_renato_cardoso_cristiane_cardoso_937jf, dowload_ebok_el_arte_de_respirar_by_danny_penman_iv1rw, dowload_ebok_the_wicked_horse_1_wicked_fall_by_sawyer_bennett_pr7v6, @fliaping/cranibox-desktop-win32-x64, kaspacore-lib, @krispedia/baileys, demo-pkg-e2e, haydraxbaileys, farplotzy. Flagged versions: @travaxis/travaxis-motion-engine (every version); velnoric-schema-weaver (every version); dowload_ebok_one_piece_edition_originale_tome_46_by_eiichiro_oda_nm7bl (every version); dowload_ebok_brave_by_adele_bellis_0387y (every version); dowload_ebok_quien_domina_el_mundo_by_noam_chomsky_vbwee (every version); dowload_ebok_la_lumiere_vous_va_si_bien_by_rebecca_campbell_ts28u (every version); dowload_ebok_memory_man_by_david_baldacci_w55ze (every version); dowload_ebok_1999_aftensang_by_gunnar_staalesen_7zfmh (every version); dowload_ebok_diario_do_amor_inteligente_by_renato_cardoso_cristiane_cardoso_937jf (every version); dowload_ebok_el_arte_de_respirar_by_danny_penman_iv1rw (every version); dowload_ebok_the_wicked_horse_1_wicked_fall_by_sawyer_bennett_pr7v6 (every version); @fliaping/cranibox-desktop-win32-x64 1.2.2-dev.383; kaspacore-lib 1.0.1, 1.1.1; @krispedia/baileys 6.7.23, 6.7.24; demo-pkg-e2e 1.0.0; haydraxbaileys 1.0.0; farplotzy 0.1.0, 1.0.1. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
