@@ -1,10 +1,40 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-11';
+export const GATHERED_ON = '2026-12-12';
 
-/** Starter notes gathered on 2026-12-11. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-12. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-xvpp-4q24-p64r", source:"npm", pkg:"@yoonseoklee/lac, @zebbern/hacktricks-mcp", sev:"critical", score:"", date:"2026-12-12",
+   title:"2 npm packages flagged as malware on December 12: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 2 npm packages as malware (CWE-506) on December 12: @yoonseoklee/lac, @zebbern/hacktricks-mcp. Flagged versions: @yoonseoklee/lac 1.4.2; @zebbern/hacktricks-mcp 0.3.2, 0.3.6. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"GHSA-hmvv-g278-4x95", source:"npm", pkg:"@convex-dev/auth >= 0.0.25, < 0.0.98", sev:"critical", score:"9.3", date:"2026-12-11",
+   title:"Convex-dev/auth: Account takeover via verification-code brute force",
+   note:"We strongly recommend updating to @convex-dev/auth@0.0.98 or later. GitHub rates it critical (CVSS 9.3).",
+   fix:"Upgrade to @convex-dev/auth 0.0.98 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-hmvv-g278-4x95"},
+  {id:"CVE-2026-95858", source:"npm", pkg:"@circleci/mcp-server-circleci >= 0.16.1, <= 0.19.1", sev:"critical", score:"9.0", date:"2026-12-11",
+   title:"CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)",
+   note:"@circleci/mcp-server-circleci's remote (Streamable HTTP/SSE) transport supports a shared-token deployment mode (REQUIREREQUESTTOKEN=false) where the org's CircleCI Personal API Token lives on the server and callers don't present a credential. This mode is only safe if the port is reachable only from a trusted network — but nothing enforced that. GitHub rates it critical (CVSS 9.0). 1 more advisory for @circleci/mcp-server-circleci came out the same day, including CVE-2026-95857 (high).",
+   fix:"Upgrade to @circleci/mcp-server-circleci 0.19.2 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-xv5j-cwgj-22r4"},
+  {id:"GHSA-p8mc-r577-q897", source:"npm", pkg:"convex >= 1.22.0, < 1.41.0", sev:"high", score:"8.7", date:"2026-12-11",
+   title:"convex: Cross-origin exposure of anonymous deployment keys enables local code execution",
+   note:"Fix: update to convex@1.48.0 or later and restart npx convex dev. GitHub rates it high (CVSS 8.7). 1 more advisory for convex came out the same day, including GHSA-qw8j-4xj7-6f28 (high).",
+   fix:"Upgrade to convex 1.41.0 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-p8mc-r577-q897"},
+  {id:"GHSA-g5c8-w9fp-h5vm", source:"npm", pkg:"convex-helpers >= 0.1.64, < 0.1.127", sev:"high", score:"8.8", date:"2026-12-11",
+   title:"convex-helpers stream and paginator cursors can bypass index range constraints",
+   note:"In convex-helpers before 0.1.127, the paginate() method of the stream helper (convex-helpers/server/stream) and the paginator helper (convex-helpers/server/pagination) may not validate the cursor / endCursor it receives against the index range the query was declared with. GitHub rates it high (CVSS 8.8). 1 more advisory for convex-helpers came out the same day.",
+   fix:"Upgrade to convex-helpers 0.1.127 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-g5c8-w9fp-h5vm"},
+  {id:"GHSA-3422-566c-6jgv", source:"npm", pkg:"@wbce-d9/api, @wbce-d9/directus9", sev:"high", score:"7.5", date:"2026-12-11",
+   title:"d9: Unauthenticated persistent Denial of Service via prototype pollution in the `deep` query parameter",
+   note:"Port of upstream GHSA-gwvv-rr68-cmv6. d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #527, released in @wbce-d9/api 12.9.1, @wbce-d9/directus9 12.0.29. GitHub rates it high (CVSS 7.5). 8 more advisories for @wbce-d9/api came out the same day, including GHSA-vj8w-6ggc-jp53 (high), GHSA-x6rf-prwv-q8pp (high).",
+   fix:"Upgrade to @wbce-d9/api 12.9.1 and @wbce-d9/directus9 12.0.29 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-3422-566c-6jgv"},
   {id:"GHSA-43wm-q9mp-xc73", source:"npm", pkg:"ing-feat-itsme-oidc-authentication, thinuzbaileys, @whatsappbot/baileys and 28 more", sev:"critical", score:"", date:"2026-12-11",
    title:"31 npm packages flagged as malware on December 11: treat any install as a full compromise",
    note:"GitHub's advisory database flagged 31 npm packages as malware (CWE-506) on December 11: ing-feat-itsme-oidc-authentication, thinuzbaileys, @whatsappbot/baileys, reycode-baileys, @robihostingid/baileys, @rizzxdc/baileys, @rizzxdc/libsignal, @dyyxyzz/libsignal-dyysilence, @dyyxyzz/baileys-mod, @dyyxyzz/baileys, itm-dashboard, ecto-probe-x7q, liobc-ug-agfiag, liobc-ug-afayafuyig, libc-ubg-atag, libc-ubg-atafuificafaffaig, libc-ubg-atafuaig, liamwilson, liamthomas, liamharris, lexiokan, leticiacosta, native-hello-plugin, panrouter-admin, cantarelass, felicia-baileys-beta, aemeat-baileys, @whatsva/baileys-interactive-message, @lexzytechasia/baileys, @asukaaaa/baileys, and 1 more. Flagged versions: ing-feat-itsme-oidc-authentication 0.0.0-stage, 99.9.1; thinuzbaileys 0.0.0-stage, 1.0.0, 1.0.1; @whatsappbot/baileys 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4, 2.0.0, 5.0.0, 5.0.1, 6.0.0, 6.0.1; reycode-baileys 0.0.0-stage, 2.0.1, 2.0.2, 2.0.3; @robihostingid/baileys 8.0.8, 8.0.9, 9.0.0; @rizzxdc/baileys (every version); @rizzxdc/libsignal (every version); @dyyxyzz/libsignal-dyysilence (every version); @dyyxyzz/baileys-mod (every version); @dyyxyzz/baileys (every version); itm-dashboard 0.0.0-stage, 0.0.1; ecto-probe-x7q 0.0.0-stage, 1.0.0; liobc-ug-agfiag 1.1.4; liobc-ug-afayafuyig 1.1.4; libc-ubg-atag 1.1.4; libc-ubg-atafuificafaffaig 1.1.4; libc-ubg-atafuaig 1.1.4; liamwilson 1.0.0; liamthomas 1.0.0; liamharris 1.0.0; lexiokan 1.0.0; leticiacosta 1.0.0; native-hello-plugin 1.0.0, 1.1.0, 1.2.0; panrouter-admin 5.0.0; cantarelass 1.2.1; felicia-baileys-beta 1.0.5; aemeat-baileys 1.5.9; @whatsva/baileys-interactive-message 4.2.12, 4.2.13, 4.2.14, 4.2.15, 4.2.16; @lexzytechasia/baileys 1.4.7, 1.4.8; @asukaaaa/baileys 1.0.0, 1.0.1; @lendkxa/baileys 0.1.0. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
