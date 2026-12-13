@@ -1,10 +1,20 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-12';
+export const GATHERED_ON = '2026-12-13';
 
-/** Starter notes gathered on 2026-12-12. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-13. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-w463-4672-x897", source:"npm", pkg:"@appthreat/parsa-darwin-x64, @acidify/yogurt-darwin-arm64, @deveco-test/deveco-code-darwin-arm64 and 11 more", sev:"critical", score:"", date:"2026-12-13",
+   title:"14 npm packages flagged as malware on December 13: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 14 npm packages as malware (CWE-506) on December 13: @appthreat/parsa-darwin-x64, @acidify/yogurt-darwin-arm64, @deveco-test/deveco-code-darwin-arm64, @mightybot/chief-darwin-arm64, pairtty-darwin-arm64, @threadedstack/wmd-darwin-arm64, hsight, dsh-pcwork, plasmite, @disjukr/execute, @avi2dg/subquo-darwin-arm64, @ttsc/graph-darwin-arm64, @undefineds.co/xpod-darwin-arm64, dsh-blender-hud. Flagged versions: @appthreat/parsa-darwin-x64 2.0.3; @acidify/yogurt-darwin-arm64 0.1.0-dev.277; @deveco-test/deveco-code-darwin-arm64 0.0.0-daily-20261214; @mightybot/chief-darwin-arm64 0.3.9-rc.2; pairtty-darwin-arm64 0.2.1; @threadedstack/wmd-darwin-arm64 0.1.135, 0.1.117, 0.1.113; hsight 0.1.1; dsh-pcwork 0.3.0; plasmite 2.0.3; @disjukr/execute 0.1.11; @avi2dg/subquo-darwin-arm64 0.2.1; @ttsc/graph-darwin-arm64 0.39.8; @undefineds.co/xpod-darwin-arm64 0.4.38; dsh-blender-hud 0.1.0, 0.1.1. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"GHSA-4vhx-6c2m-55hv", source:"npm", pkg:"@piezas/mock-win32-x64", sev:"critical", score:"", date:"2026-12-12",
+   title:"Malicious package @piezas/mock-win32-x64: treat any install as a full compromise",
+   note:"GitHub's advisory database flags @piezas/mock-win32-x64 0.1.0 as malware (CWE-506). Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-4vhx-6c2m-55hv"},
   {id:"GHSA-xvpp-4q24-p64r", source:"npm", pkg:"@yoonseoklee/lac, @zebbern/hacktricks-mcp", sev:"critical", score:"", date:"2026-12-12",
    title:"2 npm packages flagged as malware on December 12: treat any install as a full compromise",
    note:"GitHub's advisory database flagged 2 npm packages as malware (CWE-506) on December 12: @yoonseoklee/lac, @zebbern/hacktricks-mcp. Flagged versions: @yoonseoklee/lac 1.4.2; @zebbern/hacktricks-mcp 0.3.2, 0.3.6. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
