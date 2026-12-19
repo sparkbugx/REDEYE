@@ -1,10 +1,25 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-18';
+export const GATHERED_ON = '2026-12-19';
 
-/** Starter notes gathered on 2026-12-18. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-19. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"CVE-2026-149556", source:"Google", pkg:"Google Cloud", sev:"critical", score:"", date:"2026-12-18",
+   title:"Google Cloud bulletin GCP-2026-100: According to VMware security advisory VMSA-2026-0012, multiple vulnerabilities in VMware ESXi and vCenter…",
+   note:"According to VMware security advisory VMSA-2026-0012, multiple vulnerabilities in VMware ESXi and vCenter were privately reported to Broadcom. For remediation guidance and product-specific details, see the following bulletins: Google Cloud VMware Engine security bulletin VMware solution on Google Cloud security bulletin Google rates bulletin GCP-2026-100 critical.",
+   fix:"Follow the instructions in bulletin GCP-2026-100.",
+   via:"Google Cloud security bulletins", link:"https://docs.cloud.google.com/support/bulletins/index#gcp-2026-100"},
+  {id:"GHSA-5vq3-8wpv-45x2", source:"npm", pkg:"raster-svg, raster-run, raster-decode and 13 more", sev:"critical", score:"", date:"2026-12-18",
+   title:"16 npm packages flagged as malware on December 18: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 16 npm packages as malware (CWE-506) on December 18: raster-svg, raster-run, raster-decode, @keirabail/why, supunfernando-vip-baileys, @jetavie404/why, udclient, ep_cleantheme, ep-theme-clean, @willaimg/yatsp, furukotest, obscura-core, @aronnaxlin/hop-linux-x64, ungbails, f0-content-parser, tencent-pcmgr-mcp. Flagged versions: raster-svg (every version); raster-run (every version); raster-decode (every version); @keirabail/why 1.0.1; supunfernando-vip-baileys 0.0.8, 0.0.9, 0.0.10; @jetavie404/why 0.0.2; udclient 7.0.5, 7.0.6; ep_cleantheme (every version); ep-theme-clean (every version); @willaimg/yatsp (every version); furukotest (every version); obscura-core (every version); @aronnaxlin/hop-linux-x64 0.1.0-preview.3; ungbails (every version); f0-content-parser (every version); tencent-pcmgr-mcp 1.0.9, 1.0.11, 1.0.6. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. Remove packages flagged for every version and block them in lockfiles and CI. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"CVE-2026-34583", source:"npm", pkg:"terriajs-server < 5.0.0-alpha.2", sev:"high", score:"7.5", date:"2026-12-18",
+   title:"TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering",
+   note:"The blacklistedAddresses array does not include all reserved and special-purpose IPv4 and IPv6 ranges. This allows direct-IP SSRF to certain non-global address spaces. GitHub rates it high (CVSS 7.5).",
+   fix:"Upgrade to terriajs-server 5.0.0-alpha.2 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-r86g-382c-jjp2"},
   {id:"GHSA-ffx2-vw4w-c2qw", source:"npm", pkg:"create-shopnex-app, tsp-client, referrer-policy-lab and 8 more", sev:"critical", score:"", date:"2026-12-18",
    title:"11 npm packages flagged as malware on December 18: treat any install as a full compromise",
    note:"GitHub's advisory database flagged 11 npm packages as malware (CWE-506) on December 18: create-shopnex-app, tsp-client, referrer-policy-lab, esbuilder-runner, effect-language-service, canvas-preview-probe, @npsin-oreo/design-system, config-normalizer-node, leonardo-baileys, @ferzx/xbails, @feliciaa/baileys. Flagged versions: create-shopnex-app 3.56.5; tsp-client 0.0.1; referrer-policy-lab 1.0.0; esbuilder-runner 1.0.0; effect-language-service 1.0.0; canvas-preview-probe 1.0.0, 1.0.1; @npsin-oreo/design-system 0.0.1; config-normalizer-node 1.0.0; leonardo-baileys 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.6.0; @ferzx/xbails 0.0.1; @feliciaa/baileys 1.0.6. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
