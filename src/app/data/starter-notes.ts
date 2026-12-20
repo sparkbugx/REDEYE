@@ -1,10 +1,20 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-19';
+export const GATHERED_ON = '2026-12-20';
 
-/** Starter notes gathered on 2026-12-19. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-20. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-w95w-7pgp-8g98", source:"npm", pkg:"@zeusync/baileys, @alexa-ai/cli, @itsliam/ciellevip01 and 2 more", sev:"critical", score:"", date:"2026-12-20",
+   title:"5 npm packages flagged as malware on December 20: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 5 npm packages as malware (CWE-506) on December 20: @zeusync/baileys, @alexa-ai/cli, @itsliam/ciellevip01, @awangxcode/qiro-baileys, kage-baileys. Flagged versions: @zeusync/baileys 0.0.4; @alexa-ai/cli 99.0.1, 99.0.0; @itsliam/ciellevip01 1.0.3; @awangxcode/qiro-baileys 1.1.1, 1.1.2; kage-baileys 26.12.83, 26.12.81, 26.12.84. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"GHSA-whxx-fw5g-hrmh", source:"npm", pkg:"@mellychan/baileys, @randev350/baileys, @zervonexx/baileys and 4 more", sev:"critical", score:"", date:"2026-12-19",
+   title:"7 npm packages flagged as malware on December 19: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 7 npm packages as malware (CWE-506) on December 19: @mellychan/baileys, @randev350/baileys, @zervonexx/baileys, @glady/glady-rn-uikit-lib, @corca-org/ceal-win32-x64, @clanxdev2027/baileys, terafactory. Flagged versions: @mellychan/baileys 8.0.0; @randev350/baileys 1.0.0; @zervonexx/baileys 6.0.2; @glady/glady-rn-uikit-lib 999.0.0; @corca-org/ceal-win32-x64 1.1.3; @clanxdev2027/baileys 2.0.5, 2.0.6; terafactory 0.1.0-alpha.6, 0.1.0-alpha.7, 0.1.0-alpha.5. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
   {id:"CVE-2026-149556", source:"Google", pkg:"Google Cloud", sev:"critical", score:"", date:"2026-12-18",
    title:"Google Cloud bulletin GCP-2026-100: According to VMware security advisory VMSA-2026-0012, multiple vulnerabilities in VMware ESXi and vCenter…",
    note:"According to VMware security advisory VMSA-2026-0012, multiple vulnerabilities in VMware ESXi and vCenter were privately reported to Broadcom. For remediation guidance and product-specific details, see the following bulletins: Google Cloud VMware Engine security bulletin VMware solution on Google Cloud security bulletin Google rates bulletin GCP-2026-100 critical.",
