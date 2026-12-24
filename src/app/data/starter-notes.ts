@@ -1,10 +1,50 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-23';
+export const GATHERED_ON = '2026-12-24';
 
-/** Starter notes gathered on 2026-12-23. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-24. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"CVE-2026-139281", source:"Ubuntu", pkg:"linux", sev:"critical", score:"9.1", date:"2026-12-23",
+   title:"Linux kernel: A security issue was fixed in the Linux kernel",
+   note:"A security issue was discovered in the Linux kernel. An attacker could possibly use this to compromise the system. USN-9896-1 covers 1 CVE (Ubuntu priority critical, CVSS 9.1).",
+   fix:"Fixed in linux-azure-fde-7.0 7.0.0-1026.26~24.04.1 (24.04), linux-azure-fde 7.0.0-1026.26 (26.04), linux-ibm 7.0.0-1025.25 (26.04). After a standard system update you need to reboot your computer to make all the necessary changes.",
+   via:"Ubuntu Security Notices", link:"https://ubuntu.com/security/notices/USN-9896-1"},
+  {id:"CVE-2025-40074", source:"Ubuntu", pkg:"linux", sev:"critical", score:"9.8", date:"2026-12-23",
+   title:"Linux kernel: 49 CVEs fixed, the most serious rated critical",
+   note:"Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. USN-9913-1 covers 49 CVEs; the most serious rated one is CVE-2025-40074 (Ubuntu priority high, CVSS 9.8). Also rated high or critical: CVE-2026-99310, CVE-2026-99306, CVE-2026-99304, CVE-2026-68136, CVE-2026-99287.",
+   fix:"Fixed in linux-aws-5.15 5.15.0-1127.134~20.04.1 (20.04), linux-gcp-5.15 5.15.0-1128.138~20.04.1 (20.04), linux-hwe-5.15 5.15.0-217.227~20.04.1 (20.04). After a standard system update you need to reboot your computer to make all the necessary changes.",
+   via:"Ubuntu Security Notices", link:"https://ubuntu.com/security/notices/USN-9913-1"},
+  {id:"CVE-2026-99634", source:"Ubuntu", pkg:"linux", sev:"critical", score:"9.8", date:"2026-12-23",
+   title:"Linux kernel: 256 CVEs fixed, the most serious rated critical",
+   note:"Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. USN-9895-1 covers 256 CVEs; the most serious rated one is CVE-2026-99634 (Ubuntu priority medium, CVSS 9.8). Also rated high or critical: CVE-2026-99676, CVE-2026-99590, CVE-2026-99680, CVE-2026-99679, CVE-2026-139281.",
+   fix:"Fixed in linux-gcp-7.0 7.0.0-1022.24~24.04.1 (24.04), linux-oracle-7.0 7.0.0-1021.25~24.04.1 (24.04), linux 7.0.0-56.56 (26.04), linux-azure 7.0.0-1027.28 (26.04) and 3 more listed in USN-9895-1. After a standard system update you need to reboot your computer to make all the necessary changes.",
+   via:"Ubuntu Security Notices", link:"https://ubuntu.com/security/notices/USN-9895-1"},
+  {id:"CVE-2026-143156", source:"Ubuntu", pkg:"linux", sev:"critical", score:"9.8", date:"2026-12-23",
+   title:"Linux kernel: 1317 CVEs fixed, the most serious rated critical",
+   note:"Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. USN-9893-1 covers 1317 CVEs; the most serious rated one is CVE-2026-143156 (Ubuntu priority medium, CVSS 9.8). Also rated high or critical: CVE-2026-139121, CVE-2026-139768, CVE-2026-143152, CVE-2026-139115, CVE-2026-145952.",
+   fix:"Fixed in linux-oem-7.3 7.3.0-1008.8 (26.04), linux 7.3.0-23.23 (26.10), linux-gcp 7.3.0-1011.11 (26.10). After a standard system update you need to reboot your computer to make all the necessary changes.",
+   via:"Ubuntu Security Notices", link:"https://ubuntu.com/security/notices/USN-9893-1"},
+  {id:"GHSA-pqpg-737m-7q87", source:"npm", pkg:"mzazibaileys, @invulnerabile/baileys, tiny-redwood-ae19c5 and 24 more", sev:"critical", score:"", date:"2026-12-23",
+   title:"27 npm packages flagged as malware on December 23: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 27 npm packages as malware (CWE-506) on December 23: mzazibaileys, @invulnerabile/baileys, tiny-redwood-ae19c5, lane-m-ws-be8706, quiet-lantern-ae19c5, lane-m-snackager-clean2, lane-m-snackager-probe, lane-m-snackager-clean, lane-m2-snackager-probe, lane-m2-probe-late, quiet-lantern-e9db, quiet-lantern-b4f6, quiet-lantern-741e, quiet-lantern-a88c, supunfernando-baileys, test-forge-utils-helper, @xzipss/baileys, @dcdavidev/thehouse-win32-x64, agent-free, prime-coding-agent, codebuff-cli, replit-agent, orbitron-tui, rapyd-client, @johnruff215-dev/solana-wallet-tracker, @notrainer/nobtrainer-sdk, orbitron-cli. Flagged versions: mzazibaileys 2.3.0, 2.3.2, 2.3.1; @invulnerabile/baileys 1.0.0; tiny-redwood-ae19c5 (every version); lane-m-ws-be8706 (every version); quiet-lantern-ae19c5 (every version); lane-m-snackager-clean2 (every version); lane-m-snackager-probe (every version); lane-m-snackager-clean (every version); lane-m2-snackager-probe (every version); lane-m2-probe-late (every version); quiet-lantern-e9db (every version); quiet-lantern-b4f6 (every version); quiet-lantern-741e (every version); quiet-lantern-a88c (every version); supunfernando-baileys (every version); test-forge-utils-helper (every version); @xzipss/baileys (every version); @dcdavidev/thehouse-win32-x64 2.9.1; agent-free (every version); prime-coding-agent (every version); codebuff-cli (every version); replit-agent (every version); orbitron-tui (every version); rapyd-client 1.0.0; @johnruff215-dev/solana-wallet-tracker (every version); @notrainer/nobtrainer-sdk (every version); orbitron-cli 1.0.1. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. Remove packages flagged for every version and block them in lockfiles and CI. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"CVE-2026-146838", source:"Ubuntu", pkg:"GNU C Library", sev:"high", score:"7.4", date:"2026-12-23",
+   title:"GNU C Library: 3 CVEs fixed, the most serious rated high",
+   note:"It was discovered that the GNU C Library catopen function incorrectly handled the LANG environment variable. An attacker could possibly use this issue to make an affected program load a specially crafted message catalog and crash or execute arbitrary code. It was discovered that the GNU C Library incorrectly specified MB_CUR_MAX for the CP1255 and CP1258 character sets. USN-9923-1 covers 3 CVEs; the most serious rated one is CVE-2026-146838 (Ubuntu priority medium, CVSS 7.4). Also rated high or critical: CVE-2026-146837.",
+   fix:"Fixed in glibc 2.27-3ubuntu1.6+esm8 (18.04), glibc 2.31-0ubuntu9.18+esm3 (20.04), glibc 2.35-0ubuntu3.20 (22.04), glibc 2.39-0ubuntu8.14 (24.04) and 3 more listed in USN-9923-1. After a standard system update you need to reboot your computer to make all the necessary changes.",
+   via:"Ubuntu Security Notices", link:"https://ubuntu.com/security/notices/USN-9923-1"},
+  {id:"CVE-2025-39743", source:"Ubuntu", pkg:"linux", sev:"high", score:"7.8", date:"2026-12-23",
+   title:"Linux kernel: 3 CVEs fixed, the most serious rated high",
+   note:"Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. USN-9921-1 covers 3 CVEs; the most serious rated one is CVE-2025-39743 (Ubuntu priority high, CVSS 7.8). Also rated high or critical: CVE-2022-49349, CVE-2026-68121.",
+   fix:"Fixed in linux 3.13.0-227.278 (14.04). After a standard system update you need to reboot your computer to make all the necessary changes.",
+   via:"Ubuntu Security Notices", link:"https://ubuntu.com/security/notices/USN-9921-1"},
+  {id:"CVE-2026-145930", source:"Google", pkg:"Google Cloud (GKE)", sev:"high", score:"", date:"2026-12-23",
+   title:"Google Cloud bulletin GCP-2026-102: A local privilege escalation and container escape vulnerability (CVE-2026-145930) has been discovered in the…",
+   note:"A local privilege escalation and container escape vulnerability (CVE-2026-145930) has been discovered in the Linux kernel net/tls subsystem. An attacker with code execution inside an unprivileged container can overwrite in-memory page-cache pages of read-only files, leading to privilege escalation within the container, cross-container compromise on shared nodes, or container breakout to host node root. For instructions and more details, see the GKE security bulletin. Google rates bulletin GCP-2026-102 high.",
+   fix:"Follow the instructions in bulletin GCP-2026-102.",
+   via:"Google Cloud security bulletins", link:"https://docs.cloud.google.com/support/bulletins/index#gcp-2026-102"},
   {id:"GHSA-vxqq-g3f3-8mrm", source:"npm", pkg:"@vinzzstarid/baileys", sev:"critical", score:"", date:"2026-12-23",
    title:"Malicious package @vinzzstarid/baileys: treat any install as a full compromise",
    note:"GitHub's advisory database flags @vinzzstarid/baileys 7.0.4 as malware (CWE-506). Any machine that installed or ran a flagged version should be considered under outside control.",
