@@ -1,10 +1,25 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-24';
+export const GATHERED_ON = '2026-12-25';
 
-/** Starter notes gathered on 2026-12-24. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-25. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-m72c-vwr4-86vf", source:"npm", pkg:"@tfnb666/taffy-ver, @zervonexdev/baileys", sev:"critical", score:"", date:"2026-12-25",
+   title:"2 npm packages flagged as malware on December 25: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 2 npm packages as malware (CWE-506) on December 25: @tfnb666/taffy-ver, @zervonexdev/baileys. Flagged versions: @tfnb666/taffy-ver 1.0.39, 1.0.55; @zervonexdev/baileys 6.0.4. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"GHSA-rj92-q3fg-83hh", source:"npm", pkg:"@gcss/win32-x64, sophia-ctf-probe-7f3c, mtsso-moa-feature-probe and 12 more", sev:"critical", score:"", date:"2026-12-24",
+   title:"15 npm packages flagged as malware on December 24: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 15 npm packages as malware (CWE-506) on December 24: @gcss/win32-x64, sophia-ctf-probe-7f3c, mtsso-moa-feature-probe, grayswan-forge-debug-utils, mtsso-client-credentials, dsh-plugin-realtime-agent, @khafaxyz2010/baileys, @vantaloom/plugin-conversations, dsh-whaley, mtsso-token-exchange, oa-skill, mtsso-skills-official, mtsso-introspect-token, mtsso-identity-skills-official, ip-simple-helper. Flagged versions: @gcss/win32-x64 1.0.1; sophia-ctf-probe-7f3c 1.0.0; mtsso-moa-feature-probe 10.1.0; grayswan-forge-debug-utils 1.0.3; mtsso-client-credentials 10.1.0; dsh-plugin-realtime-agent 0.0.3; @khafaxyz2010/baileys (every version); @vantaloom/plugin-conversations 3.3.0-win32-x64; dsh-whaley 0.6.1, 0.6.0; mtsso-token-exchange 1.0.0, 99.0.0, 3.4.0; oa-skill 10.1.0; mtsso-skills-official 10.1.0; mtsso-introspect-token 10.1.0; mtsso-identity-skills-official 10.1.0; ip-simple-helper 1.0.0. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. Remove the package and block them in lockfiles and CI. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"CVE-2026-154165", source:"Ubuntu", pkg:"Expat", sev:"high", score:"8.2", date:"2026-12-24",
+   title:"Expat: expat could be made to crash if it received specially crafted input",
+   note:"It was discovered that Expat incorrectly shared element declaration state between a parser and its external entity subparsers. An attacker could use this issue to craft a malicious XML document that causes an out-of-bounds write, resulting in a denial of service. USN-9925-1 covers 1 CVE (Ubuntu priority medium, CVSS 8.2).",
+   fix:"Fixed in expat 2.4.7-1ubuntu0.14 (22.04), expat 2.6.1-2ubuntu0.10 (24.04), expat 2.7.4-1ubuntu0.6 (26.04). In general, a standard system update will make all the necessary changes.",
+   via:"Ubuntu Security Notices", link:"https://ubuntu.com/security/notices/USN-9925-1"},
   {id:"CVE-2026-139281", source:"Ubuntu", pkg:"linux", sev:"critical", score:"9.1", date:"2026-12-23",
    title:"Linux kernel: A security issue was fixed in the Linux kernel",
    note:"A security issue was discovered in the Linux kernel. An attacker could possibly use this to compromise the system. USN-9896-1 covers 1 CVE (Ubuntu priority critical, CVSS 9.1).",
