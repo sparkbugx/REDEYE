@@ -1,10 +1,20 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-25';
+export const GATHERED_ON = '2026-12-26';
 
-/** Starter notes gathered on 2026-12-25. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-26. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-4jfx-7h3v-m2v4", source:"npm", pkg:"oh-my-gigabytes-win32-x64, awan-baileys", sev:"critical", score:"", date:"2026-12-25",
+   title:"2 npm packages flagged as malware on December 25: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 2 npm packages as malware (CWE-506) on December 25: oh-my-gigabytes-win32-x64, awan-baileys. Flagged versions: oh-my-gigabytes-win32-x64 0.4.1; awan-baileys 1.0.0, 1.0.2, 1.0.3. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"CVE-2026-159651", source:"Ubuntu", pkg:"Anacron", sev:"high", score:"7.0", date:"2026-12-25",
+   title:"Anacron: anacron could be made to run programs as an administrator",
+   note:"Charlie Schaezlein discovered that Anacron contained a hidden backdoor in code that verified job script hashes. A local attacker could possibly use this issue to execute arbitrary code as an administrator. USN-9926-1 covers 1 CVE (Ubuntu priority high, CVSS 7.0).",
+   fix:"Fixed in anacron 2.3-50ubuntu1.1 (26.10). In general, a standard system update will make all the necessary changes.",
+   via:"Ubuntu Security Notices", link:"https://ubuntu.com/security/notices/USN-9926-1"},
   {id:"GHSA-m72c-vwr4-86vf", source:"npm", pkg:"@tfnb666/taffy-ver, @zervonexdev/baileys", sev:"critical", score:"", date:"2026-12-25",
    title:"2 npm packages flagged as malware on December 25: treat any install as a full compromise",
    note:"GitHub's advisory database flagged 2 npm packages as malware (CWE-506) on December 25: @tfnb666/taffy-ver, @zervonexdev/baileys. Flagged versions: @tfnb666/taffy-ver 1.0.39, 1.0.55; @zervonexdev/baileys 6.0.4. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
