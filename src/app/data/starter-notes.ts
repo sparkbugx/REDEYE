@@ -1,10 +1,20 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-26';
+export const GATHERED_ON = '2026-12-27';
 
-/** Starter notes gathered on 2026-12-26. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-27. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-g52w-j2q8-43v6", source:"npm", pkg:"vega-player-demos", sev:"critical", score:"", date:"2026-12-27",
+   title:"Malicious package vega-player-demos: treat any install as a full compromise",
+   note:"GitHub's advisory database flags vega-player-demos 4.7.13 as malware (CWE-506). Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-g52w-j2q8-43v6"},
+  {id:"GHSA-9498-gm39-h39q", source:"npm", pkg:"supunfernando-bail, relax.7, fanza-baileys and 2 more", sev:"critical", score:"", date:"2026-12-26",
+   title:"5 npm packages flagged as malware on December 26: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 5 npm packages as malware (CWE-506) on December 26: supunfernando-bail, relax.7, fanza-baileys, ati-scrolls-popups, epismo. Flagged versions: supunfernando-bail 0.0.27, 0.0.28; relax.7 0.1.15, 0.1.11, 0.1.12, 0.1.10, 0.1.13, 0.1.14, 0.1.9; fanza-baileys 7.3.2, 7.3.3; ati-scrolls-popups 9.10.10; epismo 1.42.0. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
   {id:"GHSA-4jfx-7h3v-m2v4", source:"npm", pkg:"oh-my-gigabytes-win32-x64, awan-baileys", sev:"critical", score:"", date:"2026-12-25",
    title:"2 npm packages flagged as malware on December 25: treat any install as a full compromise",
    note:"GitHub's advisory database flagged 2 npm packages as malware (CWE-506) on December 25: oh-my-gigabytes-win32-x64, awan-baileys. Flagged versions: oh-my-gigabytes-win32-x64 0.4.1; awan-baileys 1.0.0, 1.0.2, 1.0.3. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
