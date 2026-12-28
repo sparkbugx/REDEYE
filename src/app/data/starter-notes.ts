@@ -1,10 +1,20 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-27';
+export const GATHERED_ON = '2026-12-28';
 
-/** Starter notes gathered on 2026-12-27. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-28. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"CVE-2026-155025", source:"Ubuntu", pkg:"Sudo", sev:"high", score:"7.0", date:"2026-12-28",
+   title:"Sudo: sudo could be made to crash or run programs as an administrator",
+   note:"It was discovered that Sudo incorrectly handled the cleanup of command intercept closures when intercept mode was enabled. A local attacker could use this issue to cause Sudo to crash, leading to a denial of service, or possibly execute arbitrary code. This issue only affected Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 25.10 and Ubuntu 26.04 LTS. USN-9928-1 covers 2 CVEs; the most serious rated one is CVE-2026-155025 (Ubuntu priority medium, CVSS 7.0). Also rated high or critical: CVE-2026-155918.",
+   fix:"Fixed in sudo 1.8.21p2-3ubuntu1.6+esm3 (18.04), sudo 1.8.31-1ubuntu1.5+esm3 (20.04), sudo 1.9.9-1ubuntu2.9 (22.04), sudo 1.9.15p5-3ubuntu5.24.04.6 (24.04) and 4 more listed in USN-9928-1. In general, a standard system update will make all the necessary changes.",
+   via:"Ubuntu Security Notices", link:"https://ubuntu.com/security/notices/USN-9928-1"},
+  {id:"GHSA-gp39-w24w-j327", source:"npm", pkg:"magpie-privacy-jp, @shvmkj/shipsy-child-canary, @usaa-grp-payments-web-experience/bk-aem-tools and 2 more", sev:"critical", score:"", date:"2026-12-27",
+   title:"5 npm packages flagged as malware on December 27: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 5 npm packages as malware (CWE-506) on December 27: magpie-privacy-jp, @shvmkj/shipsy-child-canary, @usaa-grp-payments-web-experience/bk-aem-tools, @rixxcodexyz/baileys, @rudyrustam/cobalt. Flagged versions: magpie-privacy-jp 0.1.0; @shvmkj/shipsy-child-canary 1.0.2; @usaa-grp-payments-web-experience/bk-aem-tools 9.9.10; @rixxcodexyz/baileys 7.3.2, 7.3.1; @rudyrustam/cobalt 6.0.1. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
   {id:"GHSA-g52w-j2q8-43v6", source:"npm", pkg:"vega-player-demos", sev:"critical", score:"", date:"2026-12-27",
    title:"Malicious package vega-player-demos: treat any install as a full compromise",
    note:"GitHub's advisory database flags vega-player-demos 4.7.13 as malware (CWE-506). Any machine that installed or ran a flagged version should be considered under outside control.",
