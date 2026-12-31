@@ -1,10 +1,35 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-30';
+export const GATHERED_ON = '2026-12-31';
 
-/** Starter notes gathered on 2026-12-30. Each one links to the report it came from. */
+/** Starter notes gathered on 2026-12-31. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-9gpm-ghpc-8q7q", source:"npm", pkg:"updated-license-checker, mcp-usdt-invoice, usdt-invoice-no-kyc and 2 more", sev:"critical", score:"", date:"2026-12-31",
+   title:"5 npm packages flagged as malware on December 31: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 5 npm packages as malware (CWE-506) on December 31: updated-license-checker, mcp-usdt-invoice, usdt-invoice-no-kyc, @yanzzxd/baileys, @teamx32/baileys. Flagged versions: updated-license-checker 1.0.0; mcp-usdt-invoice 1.0.0; usdt-invoice-no-kyc 1.2.1; @yanzzxd/baileys 1.0.1; @teamx32/baileys 1.3.2. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"GHSA-97h3-pwwp-vjwc", source:"npm", pkg:"dsh-codex-style-computer-use, supermap-plugin, tdhg-demp and 16 more", sev:"critical", score:"", date:"2026-12-30",
+   title:"19 npm packages flagged as malware on December 30: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 19 npm packages as malware (CWE-506) on December 30: dsh-codex-style-computer-use, supermap-plugin, tdhg-demp, by-idb, by-sensors, by-browser-detector, fcw-dashboard-components, user-journey-tracker, sftc-advance-components, paasprint-sdk, ug-env-switch-ball, @semi-bot/semi-theme-vtest1798559758, @lendtod/baileys, @roxylabss/baileys, @xyora/baileys, amber-otter-helper, amber-otter-helper.remote, quiet-pine-helper.remote, quiet-pine-helper. Flagged versions: dsh-codex-style-computer-use 2.2.6; supermap-plugin 1.1.5, 1.1.4; tdhg-demp (every version); by-idb (every version); by-sensors (every version); by-browser-detector (every version); fcw-dashboard-components (every version); user-journey-tracker (every version); sftc-advance-components (every version); paasprint-sdk (every version); ug-env-switch-ball (every version); @semi-bot/semi-theme-vtest1798559758 1.0.1; @lendtod/baileys (every version); @roxylabss/baileys (every version); @xyora/baileys (every version); amber-otter-helper (every version); amber-otter-helper.remote (every version); quiet-pine-helper.remote (every version); quiet-pine-helper (every version). Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. Remove packages flagged for every version and block them in lockfiles and CI. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"CVE-2025-71499", source:"Ubuntu", pkg:"Graphviz", sev:"high", score:"7.8", date:"2026-12-30",
+   title:"Graphviz: graphviz could be made to crash or run programs as your login if it opened a specially crafted file",
+   note:"It was discovered that Graphviz did not properly handle constrained flat edges in the dot layout engine. An attacker could possibly use this issue to cause a crash or execute arbitrary code by persuading a user to process a specially crafted DOT graph. It was discovered that Graphviz did not correctly account for the terminating NUL byte when sizing buffers for string canonicalization. USN-9936-1 covers 10 CVEs; the most serious rated one is CVE-2025-71499 (Ubuntu priority medium, CVSS 7.8). Also rated high or critical: CVE-2025-71493, CVE-2025-71488, CVE-2025-71501, CVE-2025-71496, CVE-2025-71483.",
+   fix:"Fixed in graphviz 2.40.1-2ubuntu0.1~esm3 (18.04), graphviz 2.42.2-3ubuntu0.1~esm3 (20.04), graphviz 2.42.2-6ubuntu0.1+esm2 (22.04), graphviz 2.42.2-9ubuntu0.1+esm1 (24.04) and 3 more listed in USN-9936-1. In general, a standard system update will make all the necessary changes.",
+   via:"Ubuntu Security Notices", link:"https://ubuntu.com/security/notices/USN-9936-1"},
+  {id:"CVE-2026-162250", source:"npm", pkg:"ws", sev:"high", score:"7.5", date:"2026-12-30",
+   title:"ws: DoS via unaborted decompression after payload limit exceeded",
+   note:"When permessage-deflate is enabled, a peer can send compact frames (under 5% in wire bytes sent of the maximum allowed message size) whose zlib inflation continues after the limit is exceeded, triggering gigabytes of work per frame, holding shared concurrency slots, and starving other connections and the process. GitHub rates it high (CVSS 7.5). 3 more advisories for ws came out the same day, including CVE-2026-162251 (high), CVE-2026-162252 (high), CVE-2026-162253 (high).",
+   fix:"Upgrade to ws 5.2.10, ws 6.2.9, ws 7.5.16 and ws 8.23.4 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-8862-65x6-997w"},
+  {id:"CVE-2026-162278", source:"npm", pkg:"js-yaml", sev:"high", score:"7.5", date:"2026-12-30",
+   title:"js-yaml: Uncontrolled Resource Consumption",
+   note:"Unbounded CPU and memory amplification (quadratic in input size, leading to an uncatchable process crash) when loading a YAML document that uses alias fan-out inside complex (sequence) mapping keys. The key-normalization step stringifies such keys by joining the sequence, and the existing guard only rejects nested arrays, not repeated alias references inside a flat array. GitHub rates it high (CVSS 7.5).",
+   fix:"Upgrade to js-yaml 3.15.3 and js-yaml 4.3.3 or later.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories/GHSA-2xrw-5p2q-h55j"},
   {id:"GHSA-mx29-vmmg-mmhj", source:"npm", pkg:"@ironwallet/mcp-server, fca-zynx, @stainn/baileys", sev:"critical", score:"", date:"2026-12-30",
    title:"3 npm packages flagged as malware on December 30: treat any install as a full compromise",
    note:"GitHub's advisory database flagged 3 npm packages as malware (CWE-506) on December 30: @ironwallet/mcp-server, fca-zynx, @stainn/baileys. Flagged versions: @ironwallet/mcp-server 1.3.2, 1.3.1; fca-zynx 1.0.0, 1.0.1; @stainn/baileys 0.1.0. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
