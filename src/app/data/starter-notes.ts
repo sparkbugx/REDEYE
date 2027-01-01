@@ -1,10 +1,15 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2026-12-31';
+export const GATHERED_ON = '2027-01-01';
 
-/** Starter notes gathered on 2026-12-31. Each one links to the report it came from. */
+/** Starter notes gathered on 2027-01-01. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-2jcw-6jv3-39qf", source:"npm", pkg:"chatly-sdk, @kestiro/cli-linux-arm64, vite-plugin-asset-stamp and 1 more", sev:"critical", score:"", date:"2026-12-31",
+   title:"4 npm packages flagged as malware on December 31: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 4 npm packages as malware (CWE-506) on December 31: chatly-sdk, @kestiro/cli-linux-arm64, vite-plugin-asset-stamp, ssrce-pkgpub-probe-cec9d9. Flagged versions: chatly-sdk 3.1.0; @kestiro/cli-linux-arm64 0.1.1; vite-plugin-asset-stamp 1.0.1, 1.0.0; ssrce-pkgpub-probe-cec9d9 1.1.15. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
   {id:"GHSA-9gpm-ghpc-8q7q", source:"npm", pkg:"updated-license-checker, mcp-usdt-invoice, usdt-invoice-no-kyc and 2 more", sev:"critical", score:"", date:"2026-12-31",
    title:"5 npm packages flagged as malware on December 31: treat any install as a full compromise",
    note:"GitHub's advisory database flagged 5 npm packages as malware (CWE-506) on December 31: updated-license-checker, mcp-usdt-invoice, usdt-invoice-no-kyc, @yanzzxd/baileys, @teamx32/baileys. Flagged versions: updated-license-checker 1.0.0; mcp-usdt-invoice 1.0.0; usdt-invoice-no-kyc 1.2.1; @yanzzxd/baileys 1.0.1; @teamx32/baileys 1.3.2. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
