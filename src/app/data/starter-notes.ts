@@ -1,10 +1,20 @@
 import { Note } from '../models/note';
 
 /** Date the starter notes were last gathered. The page footer reads this. */
-export const GATHERED_ON = '2027-01-01';
+export const GATHERED_ON = '2027-01-02';
 
-/** Starter notes gathered on 2027-01-01. Each one links to the report it came from. */
+/** Starter notes gathered on 2027-01-02. Each one links to the report it came from. */
 export const STARTER_NOTES: Note[] = [
+  {id:"GHSA-h7fr-6pxx-9gw4", source:"npm", pkg:"jeobts, @mantitup/repro-win32-x64, fmt-lite and 1 more", sev:"critical", score:"", date:"2027-01-02",
+   title:"4 npm packages flagged as malware on January 2: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 4 npm packages as malware (CWE-506) on January 2: jeobts, @mantitup/repro-win32-x64, fmt-lite, @devtools-hub/fmt-lite. Flagged versions: jeobts 0.0.7; @mantitup/repro-win32-x64 0.7.0; fmt-lite 1.4.0; @devtools-hub/fmt-lite 1.4.0. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
+  {id:"GHSA-wrw6-6gfp-69c6", source:"npm", pkg:"amazon-payment-services, @gpzhang2001/sharpkit-tools-darwin-arm64, @gpzhang2001/sharpkit-tools-win32-x64 and 2 more", sev:"critical", score:"", date:"2027-01-01",
+   title:"5 npm packages flagged as malware on January 1: treat any install as a full compromise",
+   note:"GitHub's advisory database flagged 5 npm packages as malware (CWE-506) on January 1: amazon-payment-services, @gpzhang2001/sharpkit-tools-darwin-arm64, @gpzhang2001/sharpkit-tools-win32-x64, kryptonia, cryptonia. Flagged versions: amazon-payment-services 0.0.2; @gpzhang2001/sharpkit-tools-darwin-arm64 0.4.0; @gpzhang2001/sharpkit-tools-win32-x64 0.4.0; kryptonia 0.1.0; cryptonia 0.1.0. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
+   fix:"Stop using the flagged versions listed above: move to a clean version or remove the package, and check the advisory page for the safe version. If any flagged version was installed or run, rotate every secret that was on the machine from a clean computer, then rebuild or reimage it. Uninstalling alone is not enough.",
+   via:"GitHub Advisory Database", link:"https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm"},
   {id:"GHSA-2jcw-6jv3-39qf", source:"npm", pkg:"chatly-sdk, @kestiro/cli-linux-arm64, vite-plugin-asset-stamp and 1 more", sev:"critical", score:"", date:"2026-12-31",
    title:"4 npm packages flagged as malware on December 31: treat any install as a full compromise",
    note:"GitHub's advisory database flagged 4 npm packages as malware (CWE-506) on December 31: chatly-sdk, @kestiro/cli-linux-arm64, vite-plugin-asset-stamp, ssrce-pkgpub-probe-cec9d9. Flagged versions: chatly-sdk 3.1.0; @kestiro/cli-linux-arm64 0.1.1; vite-plugin-asset-stamp 1.0.1, 1.0.0; ssrce-pkgpub-probe-cec9d9 1.1.15. Packages that are legitimate projects can be flagged for one version only, so check the version before removing anything. Any machine that installed or ran a flagged version should be considered under outside control.",
